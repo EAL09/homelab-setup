@@ -1,0 +1,34 @@
+services:
+  qui:
+    container_name: qui
+    image: ghcr.io/autobrr/qui
+    ports:
+      - "3000:7476"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - UMASK=002
+      - TZ=Atlantic/Faroe
+      - WEBUI_PORTS=7476/tcp
+    volumes:
+      - ./config/:/config
+    restart: unless-stopped
+
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Atlantic/Faroe
+      - WEBUI_PORT=3050
+      - TORRENTING_PORT=6881
+    volumes:
+      - ./config:/config
+      - /srv/downloads:/downloads
+    ports:
+      - 3050:3050
+      - 6881:6881
+      - 6881:6881/udp
+#    stop_grace_period: "10s" #optional
+    restart: unless-stopped

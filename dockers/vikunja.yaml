@@ -1,0 +1,13 @@
+services:
+  vikunja:
+    image: vikunja/vikunja:2.3.0
+    environment:
+      - VIKUNJA_SERVICE_PUBLICURL=${VIKUNJA_SERVICE_PUBLICURL}
+      - VIKUNJA_SERVICE_SECRET=${VIKUNJA_SERVICE_SECRET}
+      - VIKUNJA_DATABASE_PATH=${VIKUNJA_DATABASE_PATH}
+    ports:
+      - 127.0.0.1:3400:3456
+    volumes:
+      - ./files:/app/vikunja/files
+      - ./db:/db
+    restart: unless-stopped

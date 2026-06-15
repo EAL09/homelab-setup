@@ -1,0 +1,73 @@
+# System Essential Services
+dnsconf.home.lab {
+        reverse_proxy localhost:1000 {
+                header_up X-Real-IP {remote_host}
+        }
+        tls internal
+}
+
+
+# Media/ETC services
+music.home.lab {
+        reverse_proxy localhost:2100 {
+                header_up X-Real-IP {remote_host}
+        }
+        tls internal
+}
+books.home.lab {
+        reverse_proxy localhost:2200 {
+                header_up X-Real-IP {remote_host}
+        }
+        tls internal
+}
+booru.home.lab {
+        reverse_proxy localhost:2300 {
+                header_up X-Real-IP {remote_host}
+        }
+        tls internal
+}
+
+
+# Services important to users
+torrent.home.lab {
+        reverse_proxy localhost:3000 {
+                header_up X-Real-IP {remote_host}
+                header_down Referrer-Policy "strict-origin-when-cross-origin"
+        }
+        tls internal
+}
+vault.home.lab {
+        reverse_proxy localhost:3101 {
+                header_up X-Real-IP {remote_host}
+                header_down Referrer-Policy "strict-origin-when-cross-origin"
+        }
+        tls internal
+}
+docs.home.lab {
+        reverse_proxy localhost:3200 {
+                header_up X-Real-IP {remote_host}
+                header_down Referrer-Policy "strict-origin-when-cross-origin"
+        }
+        tls internal
+}
+board.home.lab {
+        reverse_proxy localhost:3300 {
+                header_up X-Real-IP {remote_host}
+                header_down Referrer-Policy "strict-origin-when-cross-origin"
+        }
+        tls internal
+}
+task.home.lab {
+        reverse_proxy localhost:3400 {
+                header_up X-Real-IP {remote_host}
+                header_down Referrer-Policy "strict-origin-when-cross-origin"
+        }
+        tls internal
+}
+wiki.home.lab {
+        reverse_proxy localhost:3500 {
+                header_up X-Real-IP {remote_host}
+                header_down Referrer-Policy "strict-origin-when-cross-origin"
+        }
+        tls internal
+}

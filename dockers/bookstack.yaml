@@ -1,0 +1,47 @@
+services:
+  # The container for BookStack itself
+  bookstack:
+    image: lscr.io/linuxserver/bookstack:version-v26.03.3
+    container_name: bookstack
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=${TZ}
+      # APP_URL must be set as the base URL you'd expect to access BookStack
+      # on via the browser. The default shown here is what you might use if accessing
+      # direct from the browser on the docker host, hence the use of the port as configured below.
+      - APP_URL=${APP_URL}
+      # APP_KEY must be a unique key. Generate your own by running
+      # docker run -it --rm --entrypoint /bin/bash lscr.io/linuxserver/bookstack:latest appkey
+      # You should keep the "base64:" part for the option value.
+      - APP_KEY=${APP_KEY}
+
+      # The below database details are purposefully aligned with those
+      # configured for the "mariadb" service below:
+      - DB_HOST=mariadb
+      - DB_PORT=3306
+      - DB_DATABASE=${DB_DATABASE}
+      - DB_USERNAME=${DB_USERNAME}
+      - DB_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - ./config:/config
+    ports:
+      - 3500:80
+    restart: unless-stopped
+
+  # The container for the database which BookStack will use to store
+  # most of its core data/content.
+  mariadb:
+    image: lscr.io/linuxserver/mariadb:11.4.9
+    container_name: bookstack_mariadb
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=${TZ}
+      - MYSQL_ROOT_PASSWORD={MYSQL_ROOT_PASSWORD}
+      - MYSQL_DATABASE=${DB_DATABASE}
+      - MYSQL_USER={DB_USERNAME}
+      - MYSQL_PASSWORD={DB_PASSWORD}
+    volumes:
+      - ./config_db:/config
+    restart: unless-stopped
